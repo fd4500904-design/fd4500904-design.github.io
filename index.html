@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faustina Donkor — Chemical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Barlow:wght@200;300;400;500&family=Barlow+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ─── RESET & BASE ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f4f0;
+    --mid: #888;
+    --rule: rgba(10,10,10,0.12);
+    --rule-heavy: rgba(10,10,10,0.35);
+    --transition: 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CUSTOM CURSOR ─── */
+  .cursor {
+    position: fixed; top: 0; left: 0; z-index: 9999;
+    width: 10px; height: 10px;
+    background: var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    will-change: transform;
+  }
+  .cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 9998;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(10,10,10,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.35s ease, height 0.35s ease, opacity 0.3s ease;
+    will-change: transform;
+  }
+  .cursor.expand { width: 6px; height: 6px; }
+  .cursor-ring.expand { width: 56px; height: 56px; border-color: var(--ink); }
+
+  /* ─── LOADER ─── */
+  #loader {
+    position: fixed; inset: 0; z-index: 9000;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 2rem;
+  }
+  #loader .l-text {
+    color: var(--paper);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.3s forwards;
+  }
+  #loader .l-bar-wrap {
+    width: 200px; height: 1px;
+    background: rgba(245,244,240,0.15);
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.5s forwards;
+  }
+  #loader .l-bar {
+    height: 100%; width: 0;
+    background: var(--paper);
+    animation: loadBar 1.6s 0.7s cubic-bezier(0.4,0,0.2,1) forwards;
+  }
+  @keyframes loadBar { to { width: 100%; } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(8px);} to {opacity:1; transform:none;} }
+  #loader.hide {
+    animation: loaderOut 0.9s 0.3s cubic-bezier(0.76,0,0.24,1) forwards;
+  }
+  @keyframes loaderOut {
+    0% { clip-path: inset(0 0 0 0); }
+    100% { clip-path: inset(0 0 100% 0); }
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 2rem 4vw;
+    display: flex; align-items: center; justify-content: space-between;
+    mix-blend-mode: normal;
+    opacity: 0;
+    animation: navIn 0.8s 2.8s forwards;
+  }
+  @keyframes navIn { to { opacity: 1; } }
+  nav::after {
+    content: '';
+    position: absolute; bottom: 0; left: 4vw; right: 4vw;
+    height: 1px; background: var(--rule);
+    transform: scFaustina(0); transform-origin: left;
+    transition: transform 0.6s ease;
+  }
+  nav.scrolled::after { transform: scFaustina(1); }
+  nav.scrolled { background: rgba(245,244,240,0.92); backdrop-filter: blur(12px); }
+
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    transition: opacity 0.3s;
+  }
+  .nav-logo:hover { opacity: 0.5; }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none;
+    position: relative; padding-bottom: 2px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 1px;
+    background: var(--ink);
+    transform: scFaustina(0); transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .nav-links a:hover::after { transform: scFaustina(1); transform-origin: left; }
+
+  .nav-cta {
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--paper); background: var(--ink);
+    text-decoration: none; padding: 0.6rem 1.4rem;
+    transition: background 0.3s, color 0.3s;
+  }
+  .nav-cta:hover { background: #333; }
+
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: none; }
+  .burger span { display: block; width: 24px; height: 1px; background: var(--ink); transition: 0.4s; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 0 4vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    display: flex; flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 6vh;
+    padding-top: 12vh;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 2.9s forwards;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--mid);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 10vw, 10rem);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: heroNameIn 1.1s 3.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    overflow: hidden;
+  }
+  @keyframes heroNameIn {
+    from { opacity: 0; transform: translateY(40px) skewY(2deg); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hero-name em { font-style: italic; font-weight: 300; }
+
+  .hero-divider {
+    width: 0; height: 1px;
+    background: var(--rule-heavy);
+    margin: 2.5rem 0;
+    animation: expandLine 0.8s 3.6s ease forwards;
+  }
+  @keyframes expandLine { to { width: 100%; } }
+
+  .hero-bottom {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    opacity: 0; animation: fadeUp 0.7s 3.7s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+    font-weight: 400; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .hero-statement {
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+    font-weight: 300; color: #555;
+    line-height: 1.8; max-width: 38ch;
+    margin-left: auto;
+  }
+
+  .hero-scroll {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 2rem 0 3rem;
+    opacity: 0; animation: fadeUp 0.7s 4.1s forwards;
+  }
+  .hero-scroll span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--mid);
+  }
+  .scroll-line {
+    width: 1px; height: 48px; background: var(--mid);
+    animation: scrollPulse 2s 4.5s infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  .hero-number {
+    position: absolute; right: 4vw; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 18vw, 22rem);
+    font-weight: 300; color: rgba(10,10,10,0.04);
+    line-height: 1; pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  section { position: relative; }
+
+  .section-header {
+    display: flex; align-items: center;
+    gap: 1.5rem; margin-bottom: 5rem;
+  }
+  .section-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    color: var(--mid); font-weight: 400;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 400; letter-spacing: -0.01em;
+  }
+  .section-line {
+    flex: 1; height: 1px; background: var(--rule);
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    padding: 12vh 4vw;
+    border-top: 1px solid var(--rule);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8vw; align-items: start;
+  }
+
+  .about-left {}
+
+  .about-left .label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--mid);
+    margin-bottom: 1.5rem; display: block;
+  }
+
+  .about-portrait {
+    width: 100%; aspect-ratio: 3/4;
+    background: #ddd;
+    position: relative; overflow: hidden;
+  }
+  .about-portrait-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #c8c8c8 0%, #a0a0a0 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .portrait-placeholder {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  .about-stats {
+    margin-top: 2.5rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border-top: 1px solid var(--rule);
+  }
+  .stat {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stat:nth-child(odd) { border-right: 1px solid var(--rule); padding-right: 1.5rem; }
+  .stat:nth-child(even) { padding-left: 1.5rem; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 400;
+    line-height: 1; display: block; margin-bottom: 0.3rem;
+  }
+  .stat-label {
+    font-size: 0.72rem; color: var(--mid);
+    letter-spacing: 0.05em;
+  }
+
+  .about-right {}
+
+  .about-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 400; line-height: 1.45;
+    letter-spacing: -0.01em; margin-bottom: 2.5rem;
+    color: var(--ink);
+  }
+
+  .about-body {
+    font-size: 0.95rem; line-height: 1.9;
+    color: #444; max-width: 58ch;
+    margin-bottom: 2rem;
+  }
+
+  .about-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-top: 2.5rem;
+  }
+  .tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.18em;
+    text-transform: uppercase; padding: 0.45rem 1rem;
+    border: 1px solid var(--rule-heavy); color: var(--ink);
+    transition: background 0.3s, color 0.3s;
+  }
+  .tag:hover { background: var(--ink); color: var(--paper); }
+
+  /* ─── EXPERTISE ─── */
+  #expertise {
+    padding: 12vh 4vw;
+    border-top: 1px solid var(--rule);
+    background: var(--ink);
+    color: var(--paper);
+  }
+  #expertise .section-title { color: var(--paper); }
+  #expertise .section-num { color: rgba(245,244,240,0.4); }
+  #expertise .section-line { background: rgba(245,244,240,0.12); }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid rgba(245,244,240,0.12);
+    border-left: 1px solid rgba(245,244,240,0.12);
+  }
+
+  .expertise-item {
+    padding: 4rem 3.5rem;
+    border-right: 1px solid rgba(245,244,240,0.12);
+    border-bottom: 1px solid rgba(245,244,240,0.12);
+    position: relative; overflow: hidden;
+    transition: background 0.5s;
+  }
+  .expertise-item::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(245,244,240,0.04);
+    transform: translateY(101%);
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .expertise-item:hover::before { transform: translateY(0); }
+
+  .expertise-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.3em;
+    color: rgba(245,244,240,0.35); margin-bottom: 2rem;
+    display: block;
+  }
+  .expertise-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+    font-weight: 400; line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--paper);
+  }
+  .expertise-desc {
+    font-size: 0.88rem; line-height: 1.85;
+    color: rgba(245,244,240,0.55);
+    max-width: 35ch;
+  }
+
+  .expertise-arrow {
+    position: absolute; bottom: 3.5rem; right: 3.5rem;
+    font-size: 1.3rem; color: rgba(245,244,240,0.3);
+    transition: transform 0.4s, color 0.4s;
+  }
+  .expertise-item:hover .expertise-arrow {
+    transform: translate(4px, -4px);
+    color: rgba(245,244,240,0.8);
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects {
+    padding: 12vh 4vw;
+    border-top: 1px solid var(--rule);
+  }
+
+  .projects-list {}
+
+  .project-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+    gap: 4vw;
+    padding: 3.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    cursor: none;
+    transition: padding 0.4s;
+  }
+  .project-item:first-child { border-top: 1px solid var(--rule); }
+  .project-item:hover { padding-left: 1.5rem; }
+
+  .project-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.25em;
+    color: var(--mid); padding-top: 0.4rem;
+    min-width: 2.5rem;
+  }
+
+  .project-info {}
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+    font-weight: 400; line-height: 1.2;
+    margin-bottom: 0.8rem; letter-spacing: -0.01em;
+  }
+  .project-meta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--mid);
+    margin-bottom: 1.2rem;
+  }
+  .project-desc {
+    font-size: 0.9rem; color: #555; line-height: 1.8;
+    max-width: 55ch;
+  }
+
+  .project-metrics {
+    display: flex; flex-direction: column;
+    gap: 1rem; align-items: flex-end; min-width: 140px;
+  }
+  .metric {
+    text-align: right;
+  }
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400;
+    line-height: 1; display: block;
+  }
+  .metric-label {
+    font-size: 0.68rem; color: var(--mid);
+    letter-spacing: 0.08em;
+  }
+
+  /* ─── INSIGHTS ─── */
+  #insights {
+    padding: 12vh 4vw;
+    border-top: 1px solid var(--rule);
+    background: #f0eeea;
+  }
+
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+
+  .insight-card {
+    padding: 3rem 2.8rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    cursor: none;
+    transition: background 0.4s;
+    position: relative;
+  }
+  .insight-card:hover { background: var(--paper); }
+
+  .insight-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--mid);
+    margin-bottom: 1.5rem; display: block;
+  }
+  .insight-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    font-weight: 400; line-height: 1.3;
+    margin-bottom: 1rem; letter-spacing: -0.01em;
+  }
+  .insight-excerpt {
+    font-size: 0.85rem; line-height: 1.8;
+    color: #666; margin-bottom: 2rem;
+  }
+  .insight-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--ink);
+    text-decoration: none; display: flex;
+    align-items: center; gap: 0.6rem;
+    transition: gap 0.3s;
+  }
+  .insight-link:hover { gap: 1rem; }
+  .insight-link::after { content: '→'; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 14vh 4vw 10vh;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8vw; align-items: end;
+  }
+
+  .contact-left {}
+  .contact-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 0.95;
+    letter-spacing: -0.02em; margin-bottom: 2.5rem;
+  }
+  .contact-headline em { font-style: italic; }
+  .contact-sub {
+    font-size: 0.9rem; color: #555; line-height: 1.8;
+    max-width: 42ch;
+  }
+
+  .contact-right {}
+  .contact-links {
+    display: flex; flex-direction: column; gap: 0;
+    border-top: 1px solid var(--rule);
+    margin-bottom: 4rem;
+  }
+  .contact-link-item {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: 1.8rem 0;
+    border-bottom: 1px solid var(--rule);
+    text-decoration: none; color: var(--ink);
+    transition: padding 0.4s;
+    cursor: none;
+  }
+  .contact-link-item:hover { padding-left: 1rem; }
+  .contact-link-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--mid);
+  }
+  .contact-link-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400;
+  }
+  .contact-link-arrow { font-size: 1rem; color: var(--mid); transition: transform 0.3s; }
+  .contact-link-item:hover .contact-link-arrow { transform: translate(4px, -4px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 2rem 4vw;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-size: 0.72rem; color: var(--mid);
+    letter-spacing: 0.08em;
+  }
+  .footer-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  /* ─── REVEAL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-nav {
+    display: none; position: fixed; inset: 0;
+    background: var(--ink); z-index: 99;
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; color: var(--paper);
+    text-decoration: none; font-weight: 300;
+    transition: opacity 0.3s;
+  }
+  .mobile-nav a:hover { opacity: 0.5; }
+  .mobile-nav-close {
+    position: absolute; top: 2rem; right: 4vw;
+    font-size: 1.5rem; color: var(--paper); cursor: none;
+    background: none; border: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .burger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 4rem; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .project-item { grid-template-columns: auto 1fr; }
+    .project-metrics { display: none; }
+    .insights-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 5rem; }
+    .hero-bottom { grid-template-columns: 1fr; }
+    .hero-statement { margin-left: 0; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .about-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  @keyframes portraitReveal {
+  0%   { clip-path: inset(100% 0 0 0); transform: scale(1.06); }
+  100% { clip-path: inset(0% 0 0 0);   transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; opacity: 1; }
+  80%  { background-position: -100% 0; opacity: 1; }
+  100% { background-position: -100% 0; opacity: 0; }
+}
+@keyframes frameIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes cornerIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.portrait-shimmer {
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.28) 50%, transparent 60%);
+  background-size: 250% 100%;
+  animation: shimmer 2.2s 1.2s ease forwards;
+  pointer-events: none;
+}
+.portrait-frame {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.portrait-frame::before, .portrait-frame::after {
+  content: ''; position: absolute;
+  border: 1px solid rgba(255,255,255,0.45);
+  animation: frameIn 0.8s 1.1s ease forwards; opacity: 0;
+}
+.portrait-frame::before { top:12px; left:12px; right:12px; bottom:12px; }
+.portrait-frame::after  { top:18px; left:18px; right:18px; bottom:18px; border-color:rgba(255,255,255,0.2); animation-delay:1.3s; }
+
+.portrait-corner { position:absolute; width:16px; height:16px; pointer-events:none; animation:cornerIn 0.6s 1.5s ease forwards; opacity:0; }
+.portrait-corner svg { width:100%; height:100%; }
+.portrait-corner.tl { top:6px; left:6px; }
+.portrait-corner.tr { top:6px; right:6px; transform:scaleX(-1); }
+.portrait-corner.bl { bottom:6px; left:6px; transform:scaleY(-1); }
+.portrait-corner.br { bottom:6px; right:6px; transform:scale(-1,-1); }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-text">Initialising</div>
+  <div class="l-bar-wrap"><div class="l-bar"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">AM / Engineer</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#insights">Insights</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact</a>
+  <div class="burger" id="burger">
+    <span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#expertise" onclick="closeMobile()">Expertise</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#insights" onclick="closeMobile()">Insights</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Chemical Engineer — Renewable Energy</div>
+    <h1 class="hero-name">Faustina<br><em>Donkor</em></h1>
+    <div class="hero-divider"></div>
+    <div class="hero-bottom">
+      <div class="hero-title">
+        Biogas &amp; Sustainable<br>Energy Specialist
+      </div>
+      <p class="hero-statement">
+        Driving measurable improvement in biogas systems through rigorous process engineering, data intelligence, and a commitment to scalable renewable energy solutions.
+      </p>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+  <div class="hero-number">01</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01 —</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-left reveal reveal-delay-1">
+      <span class="label">Profile</span>
+      <div class="about-portrait" style="position:relative; overflow:hidden; aspect-ratio:3/4;">
+
+  <img
+    src="./bio2.jpeg"
+    alt="Faustina Donkor"
+    style="
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      animation: portraitReveal 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+      transform-origin: center bottom;
+    "
+  />
+
+  <!-- shimmer sweep -->
+  <div class="portrait-shimmer"></div>
+
+  <!-- inner frame lines -->
+  <div class="portrait-frame"></div>
+
+  <!-- corner brackets -->
+  <div class="portrait-corner tl"><svg viewBox="0 0 16 16" fill="none"><path d="M1 9V1H9" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/></svg></div>
+  <div class="portrait-corner tr"><svg viewBox="0 0 16 16" fill="none"><path d="M1 9V1H9" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/></svg></div>
+  <div class="portrait-corner bl"><svg viewBox="0 0 16 16" fill="none"><path d="M1 9V1H9" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/></svg></div>
+  <div class="portrait-corner br"><svg viewBox="0 0 16 16" fill="none"><path d="M1 9V1H9" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/></svg></div>
+
+  <!-- bottom gradient vignette -->
+  <div style="position:absolute;bottom:0;left:0;right:0;height:35%;background:linear-gradient(to top,rgba(10,10,10,0.35),transparent);pointer-events:none;"></div>
+</div>
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Years in biogas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">12%</span>
+          <span class="stat-label">Avg. efficiency gain</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4</span>
+          <span class="stat-label">Major optimisations</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">BSc</span>
+          <span class="stat-label">Chemical Engineering</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right reveal reveal-delay-2">
+      <p class="about-intro">
+        Hands-on engineer with deep experience transforming biogas test plant operations through systematic process analysis and precision optimisation.
+      </p>
+      <p class="about-body">
+        My work centres on the intersection of chemical process engineering and renewable energy — specifically the design, monitoring, and continuous improvement of anaerobic digestion systems. At a full-scale biogas test facility, I developed data-driven methodologies that translated raw process data into actionable improvements in yield, efficiency, and system stability.
+      </p>
+      <p class="about-body">
+        I believe in engineering that is both technically rigorous and strategically grounded. Every decision is backed by measurement, every improvement is documented, and every system can always be made better.
+      </p>
+      <div class="about-tags">
+        <span class="tag">Anaerobic Digestion</span>
+        <span class="tag">Process Optimisation</span>
+        <span class="tag">Biogas Upgrading</span>
+        <span class="tag">Mass Balancing</span>
+        <span class="tag">KPI Development</span>
+        <span class="tag">Feedstock Analysis</span>
+        <span class="tag">Renewable Energy</span>
+        <span class="tag">Data Analysis</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="section-header reveal">
+    <span class="section-num">02 —</span>
+    <h2 class="section-title">Expertise</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="expertise-grid">
+    <div class="expertise-item reveal reveal-delay-1">
+      <span class="expertise-num">01</span>
+      <h3 class="expertise-name">Biogas Process<br>Optimisation</h3>
+      <p class="expertise-desc">
+        End-to-end analysis and tuning of anaerobic digestion systems — from feedstock characterisation and substrate mixing to digester loading rates and gas yield maximisation.
+      </p>
+      <span class="expertise-arrow">↗</span>
+    </div>
+    <div class="expertise-item reveal reveal-delay-2">
+      <span class="expertise-num">02</span>
+      <h3 class="expertise-name">Data Analysis &amp;<br>Performance Metrics</h3>
+      <p class="expertise-desc">
+        Development of bespoke KPI frameworks and monitoring dashboards. Converting operational data into clear performance insights and early-warning indicators for process deviation.
+      </p>
+      <span class="expertise-arrow">↗</span>
+    </div>
+    <div class="expertise-item reveal reveal-delay-3">
+      <span class="expertise-num">03</span>
+      <h3 class="expertise-name">Renewable Energy<br>Consulting</h3>
+      <p class="expertise-desc">
+        Strategic advisory for organisations seeking to implement or scale biogas and biomethane systems. Feasibility scoping, technology selection, and regulatory navigation.
+      </p>
+      <span class="expertise-arrow">↗</span>
+    </div>
+    <div class="expertise-item reveal reveal-delay-4">
+      <span class="expertise-num">04</span>
+      <h3 class="expertise-name">Process Engineering<br>Solutions</h3>
+      <p class="expertise-desc">
+        Applied chemical engineering problem-solving for complex process challenges. Mass balance auditing, troubleshooting inhibitory conditions, and system redesign for resilience.
+      </p>
+      <span class="expertise-arrow">↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">03 —</span>
+    <h2 class="section-title">Selected Work</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-list">
+
+    <div class="project-item reveal">
+      <span class="project-num">01</span>
+      <div class="project-info">
+        <h3 class="project-title">Biogas Yield Optimisation at Pilot-Scale Test Plant</h3>
+        <div class="project-meta">Process Engineering · 2025 – 2026
+        </div>
+        <p class="project-desc">
+          Redesigned substrate loading protocols and feeding schedules for a multi-reactor test facility. Implemented real-time VFA monitoring to pre-empt acid inhibition events, reducing process failures by 60% and increasing specific methane yield.
+        </p>
+      </div>
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-val">+18%</span>
+          <span class="metric-label">Methane yield</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">−60%</span>
+          <span class="metric-label">Process failures</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item reveal reveal-delay-1">
+      <span class="project-num">02</span>
+      <div class="project-info">
+        <h3 class="project-title">Mass Balance Audit &amp; KPI Framework Development</h3>
+        <div class="project-meta">Data Engineering · 2025</div>
+        <p class="project-desc">
+          Built a comprehensive mass balance model across all input/output streams of a biogas facility. Identified 3 previously undetected inefficiency nodes and established a 22-indicator KPI dashboard used by plant management.
+        </p>
+      </div>
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-val">22</span>
+          <span class="metric-label">KPIs tracked</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">3</span>
+          <span class="metric-label">Losses identified</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item reveal reveal-delay-2">
+      <span class="project-num">03</span>
+      <div class="project-info">
+        <h3 class="project-title">Feedstock Diversification Study</h3>
+        <div class="project-meta">Research &amp; Analysis · 2022 – 2023</div>
+        <p class="project-desc">
+          Evaluated co-digestion potential of 8 alternative organic feedstocks. Experimental batch tests, BMP assays, and synergy analysis led to a new substrate blend increasing plant throughput with no capital expenditure.
+        </p>
+      </div>
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-val">8</span>
+          <span class="metric-label">Feedstocks tested</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">+9%</span>
+          <span class="metric-label">Throughput gain</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item reveal reveal-delay-3">
+      <span class="project-num">04</span>
+      <div class="project-info">
+        <h3 class="project-title">Digestate Quality &amp; Nutrient Recovery Analysis</h3>
+        <div class="project-meta">Circular Economy · 2022</div>
+        <p class="project-desc">
+          Characterised digestate output streams for agricultural application potential. Mapped nitrogen, phosphorus, and potassium fractions to identify upgrading options for biofertiliser certification.
+        </p>
+      </div>
+      <div class="project-metrics">
+        <div class="metric">
+          <span class="metric-val">NPK</span>
+          <span class="metric-label">Fully mapped</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">100%</span>
+          <span class="metric-label">Circular potential</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section id="insights">
+  <div class="section-header reveal">
+    <span class="section-num">04 —</span>
+    <h2 class="section-title">Insights</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="insights-grid">
+    <div class="insight-card reveal reveal-delay-1">
+      <span class="insight-tag">Process Engineering</span>
+      <h3 class="insight-title">Why Volatile Fatty Acid Monitoring Is the Underrated Key to Stable Biogas Plants</h3>
+      <p class="insight-excerpt">Most process instabilities in anaerobic digestion are predictable. The data is there — the question is whether operators are looking at the right signals.</p>
+      <a href="#" class="insight-link">Read more</a>
+    </div>
+    <div class="insight-card reveal reveal-delay-2">
+      <span class="insight-tag">Data &amp; Systems</span>
+      <h3 class="insight-title">Building a KPI Framework That Actually Changes Operator Behaviour</h3>
+      <p class="insight-excerpt">A dashboard with 40 metrics tells you nothing. The discipline of selecting the right 5 indicators is what separates useful engineering from noise.</p>
+      <a href="#" class="insight-link">Read more</a>
+    </div>
+    <div class="insight-card reveal reveal-delay-3">
+      <span class="insight-tag">Renewable Transition</span>
+      <h3 class="insight-title">Biomethane's Role in Decarbonising Hard-to-Abate Industrial Heat</h3>
+      <p class="insight-excerpt">While the energy sector debates hydrogen, biomethane offers an immediately deployable, infrastructure-compatible pathway to industrial decarbonisation that deserves more attention.</p>
+      <a href="#" class="insight-link">Read more</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal">
+    <h2 class="contact-headline">Let's<br><em>build</em><br>something.</h2>
+    <p class="contact-sub">
+      Whether you're optimising an existing system, exploring biogas as a renewable opportunity, or looking for rigorous process engineering — get in touch.
+    </p>
+  </div>
+  <div class="contact-right reveal reveal-delay-2">
+    <div class="contact-links">
+      <a href="mailto:Faustina.Donkor@email.com" class="contact-link-item">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-val">Faustina.Donkor@email.com</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com" target="_blank" class="contact-link-item">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-val">linkedin.com/in/FaustinaDonkor</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="#" class="contact-link-item">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-val">Kumasi, Ghana</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2025 Faustina Donkor. All rights reserved.</span>
+  <span class="footer-name">Chemical Engineer · Biogas Specialist</span>
+</footer>
+
+<script>
+  /* ── LOADER ── */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      loader.classList.add('hide');
+      setTimeout(() => loader.remove(), 1200);
+    }, 2400);
+  });
+
+  /* ── NAV SCROLL ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* ── CUSTOM CURSOR ── */
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.14;
+    ry += (my - ry) * 0.14;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button, .expertise-item, .project-item, .insight-card, .tag').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('expand'); ring.classList.add('expand'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('expand'); ring.classList.remove('expand'); });
+  });
+
+  /* ── REVEAL ON SCROLL ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ── MOBILE NAV ── */
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobileNav');
+  burger.addEventListener('click', () => mobileNav.classList.add('open'));
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() { mobileNav.classList.remove('open'); }
+</script>
+</body>
+</html>
